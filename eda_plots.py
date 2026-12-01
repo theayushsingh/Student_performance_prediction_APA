@@ -25,7 +25,7 @@ def plot_g2_vs_g3(df):
     )
     ax.axhline(10, color="#64748b", linestyle=":", linewidth=1.3)
     handles, _ = ax.get_legend_handles_labels()
-    ax.legend(handles, ["Fail (<10)", "Pass (≥10)"], title="Outcome", frameon=True)
+    ax.legend(handles, ["Fail (<10)", "Pass (>=10)"], title="Outcome", frameon=True)
     ax.set_title("Mid-Term Grade (G2) vs Final Grade (G3)", fontweight="bold", pad=12)
     ax.set_xlabel("2nd Period Grade (G2)")
     ax.set_ylabel("Final Grade (G3)")
@@ -47,8 +47,7 @@ def plot_correlation_heatmap(df):
 def plot_actual_vs_predicted(y_actual, y_pred):
     fig, ax = plt.subplots(figsize=(6, 4), dpi=120)
     ax.scatter(y_actual, y_pred, color="#7c3aed", alpha=0.75, edgecolor="white", s=60)
-    min_val, max_val = 0, 20
-    ax.plot([min_val, max_val], [min_val, max_val], color="#dc2626", linestyle="--", linewidth=1.8, label="Perfect Prediction")
+    ax.plot([0, 20], [0, 20], color="#dc2626", linestyle="--", linewidth=1.8, label="Perfect Prediction")
     ax.set_title("Random Forest: Actual vs. Predicted G3", fontweight="bold", pad=12)
     ax.set_xlabel("Actual Final Grade (G3)")
     ax.set_ylabel("Predicted Final Grade (G3)")
